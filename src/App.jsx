@@ -1,5 +1,5 @@
 ﻿import { useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUp,
@@ -424,15 +424,15 @@ function LoadingScreen({ loading }) {
   )
 }
 
-function Reveal({ children, className = '', delay = 0, x = 52, y = 0 }) {
+function Reveal({ children, className = '', delay = 0, y = 42 }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-10% 0px' })
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, x, y }}
-      animate={inView ? { opacity: 1, x: 0, y: 0 } : undefined}
+      initial={{ opacity: 0, y }}
+      animate={inView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
@@ -444,7 +444,7 @@ function Reveal({ children, className = '', delay = 0, x = 52, y = 0 }) {
 function ApproachSection() {
   return (
     <section id="approach" className="bg-[#f7f5f0]">
-      <div className="mx-auto max-w-[1240px] px-6 py-24 text-[#121212] sm:px-8 lg:px-10 lg:py-28">
+      <div className="mx-auto max-w-[1240px] px-4 py-20 text-[#121212] sm:px-8 lg:px-10 lg:py-28">
         <Reveal className="flex justify-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-full border border-black/6 text-black/12">
             <div className="flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-black/10">
@@ -453,9 +453,9 @@ function ApproachSection() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-14 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
-          <Reveal className="pt-18 lg:pt-24">
-            <div className="max-w-[272px]">
+        <div className="mt-8 grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start lg:gap-14">
+          <Reveal className="pt-0 lg:pt-24">
+            <div className="max-w-[17rem]">
               <div className="group hover-float overflow-hidden rounded-[1.4rem] bg-[#d9d4cf] shadow-[0_18px_40px_rgba(17,17,17,0.08)]">
                 <img
                   src="https://floka.casethemes.net/wp-content/uploads/2025/05/home1-bg-img6-480x308.webp"
@@ -489,7 +489,7 @@ function ApproachSection() {
                     key={item.title}
                     className="grid gap-3 border-b border-black/8 py-6 text-[0.82rem] uppercase tracking-[0.01em] text-black/82 transition duration-300 hover:bg-black/[0.02] hover:px-3 sm:grid-cols-[1.24fr_0.86fr_0.24fr]"
                   >
-                    <p className="transition duration-300 hover:translate-x-1">{item.title}</p>
+                    <p className="transition duration-300 hover:-translate-y-1">{item.title}</p>
                     <p className="text-black/28 transition duration-300 hover:text-black/46">{item.company}</p>
                     <p className="text-black/28 transition duration-300 hover:text-black/46 sm:text-right">{item.year}</p>
                   </div>
@@ -512,9 +512,9 @@ function HeroApproachSection() {
 
   return (
     <section className="bg-[#f7f5f0]">
-      <div className="mx-auto max-w-[1320px] px-6 py-18 text-[#121212] sm:px-8 lg:px-10 lg:py-22">
+      <div className="mx-auto max-w-[1320px] px-4 py-16 text-[#121212] sm:px-8 lg:px-10 lg:py-22">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-          <Reveal className="max-w-[320px]">
+          <Reveal className="max-w-[17rem] sm:max-w-[20rem]">
             <div className="flex items-center gap-4">
               <div className="relative flex h-22 w-22 items-center justify-center rounded-full border border-black/8 bg-white">
                 <div className="absolute inset-[10px] rounded-full border border-dashed border-black/10" />
@@ -523,25 +523,23 @@ function HeroApproachSection() {
                 </div>
               </div>
             </div>
-            <p className="mt-5 text-[clamp(1.40rem,1.8vw,1.9rem)] leading-[1.30] tracking-[-0.03em] text-black/58">
+            <p className="mt-4 text-[clamp(1.06rem,3.6vw,1.75rem)] leading-[1.4] tracking-[-0.03em] text-black/54 sm:mt-5">
               We design every project with long-term success in mind.
             </p>
           </Reveal>
 
-          <Reveal delay={0.08} x={64} y={0}>
-            <h2 className="title-hover max-w-4xl font-sans text-[clamp(2.15rem,2.2vw,4rem)] font-medium leading-[1.02] tracking-[-0.06em] text-[#121212]">
-              Our approach is straightforwar
-              <br />
-              prioritizing functionality, speed, and
-              <br />
-              clarity for solutions.
+          <Reveal delay={0.08} y={64}>
+            <h2 className="title-hover max-w-none font-sans text-[clamp(1.8rem,4.6vw,3.85rem)] font-medium leading-[1.06] tracking-[-0.055em] text-[#121212]">
+              <span className="block lg:whitespace-nowrap">Our approach is straightforward,</span>
+              <span className="block lg:whitespace-nowrap">prioritizing functionality,</span>
+              <span className="block lg:whitespace-nowrap">speed, and clarity for solutions.</span>
             </h2>
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-4 xl:grid-cols-[0.23fr_0.51fr_0.26fr]">
+        <div className="mt-10 grid gap-4 xl:grid-cols-[0.23fr_0.51fr_0.26fr]">
           <Reveal>
-            <Card variant="light" padding="lg" className="h-full">
+            <Card variant="light" padding="lg" className="h-full bg-[#fdfcf9] shadow-[0_12px_28px_rgba(17,17,17,0.03)]">
               <div className="flex items-start">
                 <div className="font-sans text-[clamp(4.2rem,7.2vw,5.9rem)] font-medium leading-none tracking-[-0.09em] text-[#0d0d0d]">
                   25
@@ -550,13 +548,13 @@ function HeroApproachSection() {
                   +
                 </div>
               </div>
-              <p className="mt-1 text-lg text-black/34">Years of experience</p>
+              <p className="mt-1 text-base text-black/32 sm:text-lg">Years of experience</p>
               <div className="mt-3 h-px bg-black/8" />
-              <p className="mt-2 max-w-[20rem] text-[clamp(1.28rem,1.15vw,1.7rem)] leading-[1.5] tracking-[-0.03em] text-black/58">
+              <p className="mt-2 max-w-[20rem] text-[clamp(1.08rem,3.2vw,1.55rem)] leading-[1.55] tracking-[-0.03em] text-black/54">
                 Explore how we transform ideas into extraordinary digital experiences.
               </p>
 
-              <div className="mt-14">
+              <div className="mt-10 sm:mt-14">
                 <div className="flex -space-x-3">
                   {['from-[#0a2f2e] to-[#13211f]', 'from-[#dfc2b1] to-[#8f604d]', 'from-[#4e3d28] to-[#1d1814]', 'from-[#f0dfe0] to-[#857092]'].map(
                     (gradient) => (
@@ -574,15 +572,15 @@ function HeroApproachSection() {
             </Card>
           </Reveal>
 
-          <Reveal delay={0.08} className="hover-float relative overflow-hidden rounded-[2rem] bg-[#0a0a0a] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.16)] sm:p-7">
+          <Reveal delay={0.08} className="hover-float relative overflow-hidden rounded-[1.6rem] bg-[#171717] p-4 shadow-[0_16px_32px_rgba(0,0,0,0.1)] sm:rounded-[2rem] sm:p-7">
             <img
               src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1400&q=80"
               alt="Creative portrait"
               className="absolute inset-0 h-full w-full object-cover opacity-88"
               referrerPolicy="no-referrer"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(0,0,0,0.68)_100%)]" />
-            <div className="absolute right-8 top-10 space-y-7 text-right text-white/90">
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.04),rgba(0,0,0,0.56)_100%)]" />
+            <div className="absolute right-5 top-6 space-y-5 text-right text-white/90 sm:right-8 sm:top-10 sm:space-y-7">
               <div>
                 <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em]">Ultra</p>
                 <p className="text-[0.56rem] uppercase tracking-[0.22em] text-white/56">Prestigious</p>
@@ -594,9 +592,9 @@ function HeroApproachSection() {
                 <p className="mt-2 text-[0.6rem] tracking-[0.3em] text-white/76">*****</p>
               </div>
             </div>
-            <div className="relative flex min-h-[26rem] items-end sm:min-h-[29rem]">
+            <div className="relative flex min-h-[19rem] items-end sm:min-h-[24rem] lg:min-h-[29rem]">
               <div>
-                <p className="max-w-3xl text-[clamp(1.65rem,2.2vw,2.35rem)] leading-[1.28] tracking-[-0.05em] text-white">
+                <p className="max-w-3xl text-[clamp(1.18rem,3.9vw,2.1rem)] leading-[1.34] tracking-[-0.045em] text-white">
                   "At Floka, we merge strategy, creativity, and technology to shape brands that people love."
                 </p>
                 <p className="mt-5 text-base text-white">
@@ -608,7 +606,7 @@ function HeroApproachSection() {
 
           <div className="grid gap-4">
             <Reveal delay={0.12}>
-              <Card variant="light" padding="md">
+              <Card variant="light" padding="md" className="bg-[#fdfcf9] shadow-[0_10px_22px_rgba(17,17,17,0.03)]">
                 <p className="text-base text-black/36">Follow us</p>
                 <h3 className="title-hover mt-2 text-[clamp(1.6rem,1.8vw,2.15rem)] leading-[1.15] tracking-[-0.05em] text-[#121212]">
                   For check updates
@@ -624,7 +622,7 @@ function HeroApproachSection() {
             </Reveal>
 
             <Reveal delay={0.16}>
-              <Card variant="light" padding="md">
+              <Card variant="light" padding="md" className="bg-[#fdfcf9] shadow-[0_10px_22px_rgba(17,17,17,0.03)]">
                 <p className="text-base text-black/36">Impressions</p>
                 <div className="mt-6 space-y-3">
                   {metrics.map((item) => (
@@ -678,17 +676,17 @@ function PortfolioSection() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1320px] px-6 pb-20 pt-10 sm:px-8 lg:px-10 lg:pb-24">
+      <div className="mx-auto max-w-[1320px] px-4 pb-18 pt-8 sm:px-8 lg:px-10 lg:pb-24">
         <Reveal>
           <div className="border-t border-black/8 pt-8">
             <p className="text-xs uppercase tracking-[0.35em] text-black/52">Portfolio</p>
-            <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="mt-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div className="w-full lg:flex-1">
-                <h2 className="title-hover mx-auto max-w-3xl text-center font-sans text-[clamp(1.25rem,3vw,3.9rem)] font-medium leading-[0.98] tracking-[-0.06em] text-[#121212]">
+                <h2 className="title-hover max-w-[16ch] font-sans text-[clamp(2rem,4.2vw,3.9rem)] font-medium leading-[1.02] tracking-[-0.06em] text-[#121212] lg:mx-auto lg:max-w-3xl lg:text-center">
                   Strategy to build powerful digital solutions.
                 </h2>
               </div>
-              <Button as="a" href="#contact" variant="lightPill">
+              <Button as="a" href="#contact" variant="lightPill" className="self-start lg:self-auto">
                 More works
                 <ArrowRight size={16} />
               </Button>
@@ -696,12 +694,12 @@ function PortfolioSection() {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:gap-5">
           {portfolioItems.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
               <Card
                 as="article"
-                className={`group hover-float relative overflow-hidden rounded-[2.25rem] border border-black/8 ${item.tall ? 'min-h-[33rem]' : 'min-h-[28rem]'}`}
+                className={`group hover-float relative overflow-hidden rounded-[1.8rem] border border-black/8 sm:rounded-[2.1rem] ${item.tall ? 'min-h-[22rem] sm:min-h-[25rem] lg:min-h-[30rem]' : 'min-h-[20rem] sm:min-h-[22rem] lg:min-h-[26rem]'}`}
                 padding="sm"
                 variant="light"
               >
@@ -714,19 +712,19 @@ function PortfolioSection() {
                 />
                 <div className={`absolute inset-0 bg-gradient-to-br ${item.accent} opacity-38`} />
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_28%),linear-gradient(180deg,rgba(0,0,0,0.02)_0%,rgba(5,5,5,0.86)_85%)]" />
-                <div className="absolute left-6 top-6 h-28 w-28 rounded-full border border-white/10 bg-white/6 blur-3xl" />
-                <div className="relative flex h-full flex-col justify-end p-7">
-                  <div className="mb-6 flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.28em] text-white/58">
+                <div className="absolute left-5 top-5 h-24 w-24 rounded-full border border-white/10 bg-white/6 blur-3xl sm:left-6 sm:top-6 sm:h-28 sm:w-28" />
+                <div className="relative flex h-full flex-col justify-end p-5 sm:p-7">
+                  <div className="mb-5 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.24em] text-white/58 sm:text-[11px] sm:tracking-[0.28em]">
                     {item.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
                   <div className="flex items-end justify-between gap-4">
                     <div>
-                      <h3 className="font-display text-3xl text-white">{item.title}</h3>
+                      <h3 className="font-display text-[1.7rem] leading-none text-white sm:text-3xl">{item.title}</h3>
                       <p className="mt-2 text-sm text-white/48">{item.year}</p>
                     </div>
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/12 bg-white/6 text-white transition duration-300 group-hover:-translate-y-1">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/6 text-white transition duration-300 group-hover:-translate-y-1 sm:h-12 sm:w-12">
                       <ArrowUpRight size={18} />
                     </span>
                   </div>
@@ -747,16 +745,16 @@ function ExpertiseSection() {
     <section id="expertise" className="section-shell">
       <Reveal>
         <div className="mx-auto max-w-[44rem] text-center">
-          <p className="font-sans text-[clamp(4.8rem,10vw,7rem)] font-medium leading-[0.88] tracking-[-0.075em] text-white">
+          <p className="font-sans text-[clamp(4.4rem,10vw,7rem)] font-medium leading-[0.9] tracking-[-0.075em] text-white">
             Company
           </p>
-          <p className="mt-1 font-sans text-[clamp(4.2rem,9vw,6.2rem)] font-medium leading-[0.88] tracking-[-0.08em] text-white/22">
+          <p className="mt-1 font-sans text-[clamp(3.8rem,9vw,6.2rem)] font-medium leading-[0.9] tracking-[-0.08em] text-white/28">
             expertise
           </p>
         </div>
       </Reveal>
 
-      <Reveal delay={0.06} className="mx-auto mt-18 max-w-[1060px] border-t border-white/12">
+      <Reveal delay={0.06} className="mx-auto mt-14 max-w-[1060px] border-t border-white/12 sm:mt-18">
         {expertiseItems.map((item, index) => {
           const open = openIndex === index
 
@@ -778,13 +776,13 @@ function ExpertiseSection() {
               <AnimatePresence initial={false}>
                 {open ? (
                   <MotionDiv
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
+                    initial={{ opacity: 0, height: 0, y: 24 }}
+                    animate={{ opacity: 1, height: 'auto', y: 0 }}
+                    exit={{ opacity: 0, height: 0, y: 16 }}
                     transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="grid gap-8 pb-8 pl-14 md:grid-cols-[minmax(0,1fr)_280px] md:gap-12 md:pl-[9.5rem]">
+                    <div className="grid gap-6 pb-8 pl-0 sm:pl-14 md:grid-cols-[minmax(0,1fr)_280px] md:gap-12 md:pl-[9.5rem]">
                       <div className="max-w-[34rem]">
                         <p className="text-[clamp(1.2rem,1.35vw,1.55rem)] leading-[1.6] tracking-[-0.02em] text-white/56">
                           {item.description}
@@ -822,7 +820,7 @@ function ExpertiseSection() {
           )
         })}
 
-        <div className="flex items-center gap-4 py-8 pl-14 md:pl-[9.5rem]">
+        <div className="flex items-center gap-4 py-8 pl-0 sm:pl-14 md:pl-[9.5rem]">
           <a
             href="#contact"
             className="inline-flex items-center gap-4 text-sm font-semibold uppercase tracking-[-0.01em] text-white"
@@ -841,8 +839,8 @@ function ExpertiseSection() {
 function ResultsSection() {
   return (
     <section className="bg-[#f7f5f0]">
-      <div className="mx-auto max-w-[1140px] px-6 py-14 text-[#121212] sm:px-8 lg:px-5 lg:py-10">
-        <div className="grid gap-3 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+      <div className="mx-auto max-w-[1140px] px-4 py-14 text-[#121212] sm:px-8 lg:px-6 lg:py-12">
+        <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <Reveal>
             <div className="hover-float mx-auto max-w-[25rem] overflow-hidden rounded-[1.7rem] bg-[#d8c8b8] shadow-[0_16px_34px_rgba(17,17,17,0.08)] lg:mx-0">
               <img
@@ -862,9 +860,9 @@ function ResultsSection() {
               </h2>
             </Reveal>
 
-            <div className="mt-4 grid gap-2.5 lg:grid-cols-[0.58fr_0.62fr]">
+            <div className="mt-5 grid gap-3 lg:grid-cols-[0.58fr_0.62fr]">
               <Reveal delay={0.08} className="grid gap-4">
-                <Card variant="light" padding="md" className="hover-float-soft min-h-[6.6rem]">
+                <Card variant="light" padding="md" className="hover-float-soft min-h-[6rem] sm:min-h-[6.6rem]">
                   <div className="flex items-end justify-between gap-2.5">
                     <p className="max-w-[10rem] text-[clamp(1.0rem,0.50vw,1.35rem)] leading-[1.35] text-black/75">
                       Successful projects completed
@@ -875,28 +873,28 @@ function ResultsSection() {
                   </div>
                 </Card>
 
-                <Card variant="darkSolid" padding="md" className="hover-float min-h-[20.5rem] overflow-hidden">
+                <Card variant="darkSolid" padding="md" className="hover-float min-h-[15rem] overflow-hidden sm:min-h-[18rem] lg:min-h-[20rem]">
                   <div className="flex justify-center gap-2.5 pt-1">
                     <img
                       src="https://floka.casethemes.net/wp-content/uploads/2025/05/home1-bg-img8-100x120.webp"
                       alt="Project preview"
-                      className="h-20 w-[4.4rem] rotate-[-16deg] rounded-[0.9rem] border border-white/10 object-cover shadow-[0_16px_30px_rgba(0,0,0,0.24)]"
+                      className="h-18 w-[4rem] rotate-[-16deg] rounded-[0.9rem] border border-white/10 object-cover shadow-[0_14px_24px_rgba(0,0,0,0.18)] sm:h-20 sm:w-[4.4rem]"
                       referrerPolicy="no-referrer"
                     />
                     <img
                       src="https://floka.casethemes.net/wp-content/uploads/2025/05/home1-bg-img9-100x120.webp"
                       alt="Project preview"
-                      className="h-20 w-[4.4rem] translate-y-2 rotate-[3deg] rounded-[0.9rem] border border-white/10 object-cover shadow-[0_16px_30px_rgba(0,0,0,0.24)]"
+                      className="h-18 w-[4rem] translate-y-2 rotate-[3deg] rounded-[0.9rem] border border-white/10 object-cover shadow-[0_14px_24px_rgba(0,0,0,0.18)] sm:h-20 sm:w-[4.4rem]"
                       referrerPolicy="no-referrer"
                     />
                     <img
                       src="https://floka.casethemes.net/wp-content/uploads/2025/05/home1-bg-img10-100x120.webp"
                       alt="Project preview"
-                      className="h-20 w-[4.4rem] rotate-[16deg] rounded-[0.9rem] border border-white/10 object-cover shadow-[0_16px_30px_rgba(0,0,0,0.24)]"
+                      className="h-18 w-[4rem] rotate-[16deg] rounded-[0.9rem] border border-white/10 object-cover shadow-[0_14px_24px_rgba(0,0,0,0.18)] sm:h-20 sm:w-[4.4rem]"
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  <div className="mt-11">
+                  <div className="mt-8 sm:mt-10">
                     <p className="max-w-sm text-[clamp(1.12rem,1.35vw,1.45rem)] leading-[1.38] tracking-[-0.03em] text-white/90">
                       More than 2k+ projects completed, each crafted to deliver real-world results for ambitious brands.
                     </p>
@@ -905,7 +903,7 @@ function ResultsSection() {
               </Reveal>
 
               <Reveal delay={0.12} className="grid gap-4">
-                <Card variant="light" padding="md" className="hover-float-soft min-h-[20.5rem]">
+                <Card variant="light" padding="md" className="hover-float-soft min-h-[15rem] sm:min-h-[18rem] lg:min-h-[20rem]">
                   <div className="text-[3.2rem] text-[#ff7d00]">*****</div>
                   <div className="mt-3 font-sans text-[clamp(3.3rem,4.8vw,4.8rem)] font-medium leading-none tracking-[-0.1em] text-[#121212]">
                     4.9/5
@@ -914,7 +912,7 @@ function ResultsSection() {
                   <p className="mt-2 max-w-sm text-[clamp(1.05rem,1.28vw,1.4rem)] leading-[1.5] text-black/58">
                     We offer end-to-end creative solutions that make brands unforgettable.
                   </p>
-                  <div className="mt-8">
+                  <div className="mt-7">
                     <Button as="a" href="#contact" variant="lightPill" size="md" className="gap-4 pl-3 pr-5">
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#121212] text-white">
                         +
@@ -927,7 +925,7 @@ function ResultsSection() {
                 <Card
                   variant="dark"
                   padding="md"
-                  className="hover-float-soft relative min-h-[6.6rem] overflow-hidden border-0 bg-[linear-gradient(135deg,rgba(60,58,57,0.92),rgba(24,24,24,0.92)),radial-gradient(circle_at_24%_40%,rgba(255,255,255,0.08),transparent_18%)]"
+                  className="hover-float-soft relative min-h-[6rem] overflow-hidden border-0 bg-[linear-gradient(135deg,rgba(60,58,57,0.92),rgba(24,24,24,0.92)),radial-gradient(circle_at_24%_40%,rgba(255,255,255,0.08),transparent_18%)] sm:min-h-[6.6rem]"
                 >
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0))]" />
                   <div className="relative flex items-end justify-between gap-4">
@@ -951,26 +949,26 @@ function ResultsSection() {
 function BrandShowcaseSection() {
   return (
     <section className="bg-[#f7f5f0]">
-      <div className="mx-auto max-w-[1220px] px-6 pb-20 text-[#121212] sm:px-8 lg:px-10 lg:pb-24">
+      <div className="mx-auto max-w-[1220px] px-4 pb-20 text-[#121212] sm:px-8 lg:px-10 lg:pb-24">
         <Reveal>
-          <div className="flex items-center justify-between px-1">
+          <div className="flex flex-col gap-2 px-1 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[0.78rem] uppercase tracking-[0.08em] text-black">Happy users</p>
             <p className="text-[0.72rem] uppercase tracking-[0.06em] text-black/65">©2025 Case-Themes™ Studio</p>
           </div>
         </Reveal>
 
         <Reveal delay={0.04} className="mt-4 overflow-hidden rounded-[1.9rem] bg-white shadow-[0_16px_40px_rgba(17,17,17,0.04)]">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {brandLogos.map((logo) => (
               <div
                 key={`${logo.name}-${logo.mark}`}
-                className="flex min-h-[9.8rem] items-center justify-center border-b border-black/6 px-6 py-8 sm:min-h-[11rem] lg:border-r [&:nth-child(4)]:lg:border-r-0 [&:nth-last-child(-n+4)]:lg:border-b-0 [&:nth-last-child(-n+2)]:sm:border-b-0 [&:nth-child(2n)]:sm:border-r-0 [&:nth-child(2n)]:lg:border-r"
+                className="flex min-h-[7.4rem] items-center justify-center border-b border-black/6 px-4 py-6 sm:min-h-[10rem] sm:px-6 sm:py-8 lg:border-r [&:nth-child(4)]:lg:border-r-0 [&:nth-last-child(-n+4)]:lg:border-b-0 [&:nth-last-child(-n+2)]:sm:border-b-0 [&:nth-child(2n)]:sm:border-r-0 [&:nth-child(2n)]:lg:border-r"
               >
                 <BrandLogo {...logo} />
               </div>
             ))}
 
-            <div className="flex min-h-[9.8rem] flex-col items-center justify-center gap-3 border-b border-black/6 px-6 py-8 text-center sm:min-h-[11rem] lg:border-b-0 lg:border-r-0">
+            <div className="flex min-h-[7.4rem] flex-col items-center justify-center gap-3 border-b border-black/6 px-4 py-6 text-center sm:min-h-[10rem] sm:px-6 sm:py-8 lg:border-b-0 lg:border-r-0">
               <p className="text-[0.9rem] uppercase tracking-[0.01em] text-black/34">Next can be you.</p>
               <a href="#contact" className="text-[0.84rem] font-medium uppercase tracking-[-0.01em] text-black">
                 Let&apos;s talk
@@ -980,11 +978,11 @@ function BrandShowcaseSection() {
         </Reveal>
 
         <Reveal delay={0.08} className="mt-3">
-          <div className="group hover-float relative overflow-hidden rounded-[1.9rem] bg-[#d9dde3] shadow-[0_18px_40px_rgba(17,17,17,0.06)]">
+          <div className="group hover-float relative overflow-hidden rounded-[1.7rem] bg-[#d9dde3] shadow-[0_14px_30px_rgba(17,17,17,0.05)] sm:rounded-[1.9rem]">
             <img
               src="https://floka.casethemes.net/wp-content/uploads/2025/06/home1-bg-img14-480x308.jpg"
               alt="Team reel preview"
-              className="aspect-[1.88] w-full object-cover transition duration-700 group-hover:scale-[1.03] group-hover:blur-[7px]"
+              className="aspect-[1.18] w-full object-cover transition duration-700 group-hover:scale-[1.03] group-hover:blur-[7px] sm:aspect-[1.88]"
               referrerPolicy="no-referrer"
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.03),rgba(0,0,0,0.14))] transition duration-300 group-hover:bg-[rgba(255,255,255,0.12)]" />
@@ -997,7 +995,7 @@ function BrandShowcaseSection() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('open-reel-video'))}
-              className="absolute left-1/2 top-1/2 z-[2] inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-full bg-white px-4 py-3 text-[0.92rem] font-medium uppercase tracking-[-0.02em] text-black opacity-0 shadow-[0_20px_44px_rgba(17,17,17,0.18)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 scale-90"
+              className="absolute left-1/2 top-1/2 z-[2] hidden -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-full bg-white px-4 py-3 text-[0.92rem] font-medium uppercase tracking-[-0.02em] text-black opacity-0 shadow-[0_16px_34px_rgba(17,17,17,0.14)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 sm:inline-flex scale-90"
               aria-label="Play YouTube video"
             >
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black text-white">
@@ -1008,7 +1006,7 @@ function BrandShowcaseSection() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('open-reel-video'))}
-              className="absolute bottom-7 left-7 inline-flex items-center gap-3 rounded-full bg-white px-4 py-3 text-[0.92rem] font-medium tracking-[-0.02em] text-black shadow-[0_12px_30px_rgba(17,17,17,0.12)] transition duration-300 group-hover:opacity-0"
+              className="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-full bg-white px-4 py-3 text-[0.88rem] font-medium tracking-[-0.02em] text-black shadow-[0_12px_24px_rgba(17,17,17,0.1)] transition duration-300 group-hover:opacity-0 sm:bottom-7 sm:left-7 sm:text-[0.92rem]"
             >
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black text-white">
                 <Play size={14} fill="currentColor" />
@@ -1050,7 +1048,7 @@ function VideoModal({ open, onClose }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.96 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-5xl overflow-hidden rounded-[1.6rem] bg-black shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
+          className="relative w-full max-w-5xl overflow-hidden rounded-[1.1rem] bg-black shadow-[0_24px_64px_rgba(0,0,0,0.34)] sm:rounded-[1.6rem]"
           onClick={(event) => event.stopPropagation()}
         >
           <button
@@ -1106,20 +1104,15 @@ function TeamMemberCard({ member, delay = 0 }) {
   const [hoverStyle, setHoverStyle] = useState({
     '--mx': '50%',
     '--my': '50%',
-    transform: 'perspective(1200px) rotateX(0deg) rotateY(0deg)',
   })
 
   const handleMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect()
     const x = event.clientX - rect.left
     const y = event.clientY - rect.top
-    const rotateY = ((x / rect.width) - 0.5) * 10
-    const rotateX = ((y / rect.height) - 0.5) * -10
-
     setHoverStyle({
       '--mx': `${x}px`,
       '--my': `${y}px`,
-      transform: `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`,
     })
   }
 
@@ -1127,7 +1120,6 @@ function TeamMemberCard({ member, delay = 0 }) {
     setHoverStyle({
       '--mx': '50%',
       '--my': '50%',
-      transform: 'perspective(1200px) rotateX(0deg) rotateY(0deg)',
     })
   }
 
@@ -1174,7 +1166,7 @@ function TeamMemberCard({ member, delay = 0 }) {
 function FunFactsSection() {
   return (
     <section className="bg-[#f7f5f0]">
-      <div className="mx-auto max-w-[1220px] px-6 py-20 text-[#121212] sm:px-8 lg:px-10 lg:py-24">
+      <div className="mx-auto max-w-[1220px] px-4 py-18 text-[#121212] sm:px-8 lg:px-10 lg:py-24">
         <Reveal className="overflow-hidden rounded-[2rem] bg-white p-6 shadow-[0_16px_40px_rgba(17,17,17,0.04)] sm:p-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
             <div className="flex flex-col">
@@ -1188,7 +1180,7 @@ function FunFactsSection() {
                 <span className="text-black/24">Development team</span>
               </div>
 
-              <p className="mt-8 max-w-[30rem] text-[1.18rem] leading-[1.62] text-black/58">
+              <p className="mt-8 max-w-[30rem] text-[1.05rem] leading-[1.72] text-black/58 sm:text-[1.18rem] sm:leading-[1.62]">
                 What began over coffee-fueled brainstorming sessions has grown into a thriving digital agency dedicated to helping brands stand out.
               </p>
 
@@ -1206,7 +1198,7 @@ function FunFactsSection() {
                 <img
                   src="https://floka.casethemes.net/wp-content/uploads/2025/06/home1-bg-img14-480x308.jpg"
                   alt="Team collaboration"
-                  className="main-img h-64 w-full object-cover"
+                  className="main-img h-56 w-full object-cover sm:h-64"
                 />
                 <img
                   src="https://floka.casethemes.net/wp-content/uploads/2025/06/home1-bg-img14-480x308.jpg"
@@ -1240,17 +1232,17 @@ function FAQSection() {
 
   return (
     <section className="bg-[#f7f5f0]">
-      <div className="mx-auto max-w-[1220px] px-6 pb-24 pt-10 text-[#121212] sm:px-8 lg:px-10 lg:pb-28">
+      <div className="mx-auto max-w-[1220px] px-4 pb-24 pt-10 text-[#121212] sm:px-8 lg:px-10 lg:pb-28">
         <Reveal>
           <div className="border-t border-black/8 pt-6">
             <p className="text-[0.78rem] uppercase tracking-[0.06em] text-black/82">FAQ & get answer</p>
           </div>
         </Reveal>
 
-        <div className="mt-2 grid gap-12 lg:grid-cols-[0.66fr_1.34fr] lg:items-start lg:gap-16">
-          <Reveal className="flex h-full flex-col justify-between">
-            <div className="min-h-[16rem] lg:min-h-[20rem]" />
-            <div className="max-w-[18rem]">
+        <div className="mt-2 grid gap-10 lg:grid-cols-[0.66fr_1.34fr] lg:items-start lg:gap-16">
+          <Reveal className="flex h-full flex-col justify-start lg:justify-between">
+            <div className="min-h-[3rem] lg:min-h-[20rem]" />
+            <div className="max-w-[18rem] lg:max-w-[18rem]">
               <p className="text-[1.02rem] leading-8 text-black/52">
                 Don&apos;t found anything yet. Feel free to ask anything.{' '}
                 <a href="#contact" className="text-black underline underline-offset-4">
@@ -1274,7 +1266,7 @@ function FAQSection() {
               </h2>
             </Reveal>
 
-            <div className="mt-14 space-y-4">
+            <div className="mt-10 space-y-4 sm:mt-14">
               {faqItems.map((item, index) => {
                 const open = openIndex === index
 
@@ -1297,9 +1289,9 @@ function FAQSection() {
                       <AnimatePresence initial={false}>
                         {open ? (
                           <MotionDiv
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
+                            initial={{ opacity: 0, height: 0, y: 24 }}
+                            animate={{ opacity: 1, height: 'auto', y: 0 }}
+                            exit={{ opacity: 0, height: 0, y: 16 }}
                             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                             className="overflow-hidden"
                           >
@@ -1348,7 +1340,7 @@ function FAQSection() {
 function BlogUpdatesSection() {
   return (
     <section className="bg-[#f7f5f0]">
-      <div className="mx-auto max-w-[1220px] px-6 pb-24 pt-4 text-[#121212] sm:px-8 lg:px-10 lg:pb-28">
+      <div className="mx-auto max-w-[1220px] px-4 pb-24 pt-4 text-[#121212] sm:px-8 lg:px-10 lg:pb-28">
         <Reveal>
           <div className="text-center">
             <p className="text-[0.82rem] uppercase tracking-[0.08em] text-black/62">Insights</p>
@@ -1358,22 +1350,22 @@ function BlogUpdatesSection() {
           </div>
         </Reveal>
 
-        <div className="mt-16 grid gap-4 lg:grid-cols-[0.88fr_0.9fr_0.88fr]">
-          <div className="grid gap-4">
+        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-[0.88fr_0.9fr_0.88fr]">
+          <div className="grid gap-4 md:col-span-2 lg:col-span-1">
             <Reveal delay={0.04}>
-              <article className="hover-float-soft rounded-[1.6rem] bg-[#090909] p-6 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)]">
-                <div className="flex items-center gap-5 text-[0.92rem] uppercase tracking-[-0.01em]">
+              <article className="hover-float-soft rounded-[1.45rem] bg-[#151515] p-5 text-white shadow-[0_12px_24px_rgba(0,0,0,0.12)] sm:rounded-[1.6rem] sm:p-6">
+                <div className="flex flex-wrap items-center gap-3 text-[0.84rem] uppercase tracking-[-0.01em] sm:gap-5 sm:text-[0.92rem]">
                   <span>{blogPosts[0].category}</span>
                   <span className="text-[#b7a587]">{blogPosts[0].date}</span>
                 </div>
-                <h3 className="mt-5 max-w-[14ch] text-[2rem] leading-[1.18] tracking-[-0.05em] text-white">
+                <h3 className="mt-5 max-w-[14ch] text-[1.6rem] leading-[1.18] tracking-[-0.05em] text-white sm:text-[2rem]">
                   {blogPosts[0].title}
                 </h3>
               </article>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="hover-float overflow-hidden rounded-[1.6rem] bg-[#d7ddd8]">
+              <div className="hover-float overflow-hidden rounded-[1.45rem] bg-[#d7ddd8] sm:rounded-[1.6rem]">
                 <img
                   src={blogPosts[0].image}
                   alt={blogPosts[0].title}
@@ -1387,7 +1379,7 @@ function BlogUpdatesSection() {
 
           <div className="grid gap-4">
             <Reveal delay={0.1}>
-              <div className="hover-float overflow-hidden rounded-[1.6rem] bg-[#d7ddd8]">
+              <div className="hover-float overflow-hidden rounded-[1.45rem] bg-[#d7ddd8] sm:rounded-[1.6rem]">
                 <img
                   src={blogPosts[1].image}
                   alt={blogPosts[1].title}
@@ -1399,12 +1391,12 @@ function BlogUpdatesSection() {
             </Reveal>
 
             <Reveal delay={0.14}>
-              <article className="hover-float-soft rounded-[1.6rem] bg-white p-6 shadow-[0_10px_24px_rgba(17,17,17,0.04)]">
-                <div className="flex items-center gap-5 text-[0.92rem] uppercase tracking-[-0.01em]">
+              <article className="hover-float-soft rounded-[1.45rem] bg-white p-5 shadow-[0_10px_20px_rgba(17,17,17,0.04)] sm:rounded-[1.6rem] sm:p-6">
+                <div className="flex flex-wrap items-center gap-3 text-[0.84rem] uppercase tracking-[-0.01em] sm:gap-5 sm:text-[0.92rem]">
                   <span>{blogPosts[1].category}</span>
                   <span className="text-black/36">{blogPosts[1].date}</span>
                 </div>
-                <h3 className="mt-5 max-w-[14ch] text-[1.9rem] leading-[1.18] tracking-[-0.05em] text-black">
+                <h3 className="mt-5 max-w-[14ch] text-[1.55rem] leading-[1.18] tracking-[-0.05em] text-black sm:text-[1.9rem]">
                   {blogPosts[1].title}
                 </h3>
               </article>
@@ -1413,19 +1405,19 @@ function BlogUpdatesSection() {
 
           <div className="grid gap-4">
             <Reveal delay={0.16}>
-              <article className="hover-float-soft rounded-[1.6rem] bg-[#090909] p-6 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)]">
-                <div className="flex items-center gap-5 text-[0.92rem] uppercase tracking-[-0.01em]">
+              <article className="hover-float-soft rounded-[1.45rem] bg-[#151515] p-5 text-white shadow-[0_12px_24px_rgba(0,0,0,0.12)] sm:rounded-[1.6rem] sm:p-6">
+                <div className="flex flex-wrap items-center gap-3 text-[0.84rem] uppercase tracking-[-0.01em] sm:gap-5 sm:text-[0.92rem]">
                   <span>{blogPosts[2].category}</span>
                   <span className="text-[#b7a587]">{blogPosts[2].date}</span>
                 </div>
-                <h3 className="mt-5 max-w-[14ch] text-[2rem] leading-[1.18] tracking-[-0.05em] text-white">
+                <h3 className="mt-5 max-w-[14ch] text-[1.6rem] leading-[1.18] tracking-[-0.05em] text-white sm:text-[2rem]">
                   {blogPosts[2].title}
                 </h3>
               </article>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="hover-float overflow-hidden rounded-[1.6rem] bg-[#d7ddd8]">
+              <div className="hover-float overflow-hidden rounded-[1.45rem] bg-[#d7ddd8] sm:rounded-[1.6rem]">
                 <img
                   src={blogPosts[2].image}
                   alt={blogPosts[2].title}
@@ -1479,17 +1471,17 @@ function ScrollRuler() {
 function FeedbackSection() {
   return (
     <section id="feedback" className="bg-[#f7f5f0]">
-      <div className="mx-auto max-w-[1220px] px-6 pt-14 sm:px-8 lg:px-10 lg:pt-16">
+      <div className="mx-auto max-w-[1220px] px-4 pt-14 sm:px-8 lg:px-10 lg:pt-16">
         <Reveal>
           <div className="border-t border-black/8 pt-6">
             <p className="text-[0.78rem] uppercase tracking-[0.08em] text-black/82">User feedbacks</p>
           </div>
-          <div className="mt-6 grid lg:grid-cols-[0.66fr_1.34fr]">
+          <div className="mt-6 grid gap-4 lg:grid-cols-[0.66fr_1.34fr]">
             <div />
             <div className="max-w-[52rem] lg:justify-self-start">
               <div className="font-sans text-[clamp(2rem,3.3vw,3.7rem)] font-medium leading-[1.02] tracking-[-0.08em] text-black">
-                <div className="whitespace-nowrap">Accelerating growth, and unlocking</div>
-                <div className="mt-1 flex items-center gap-3 whitespace-nowrap">
+                <div className="text-balance">Accelerating growth, and unlocking</div>
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                   <span>new potential.</span>
                   <span className="inline-flex items-center gap-1.5">
                     {[teamMembers[0], teamMembers[1], teamMembers[2]].map((member) => (
@@ -1497,23 +1489,23 @@ function FeedbackSection() {
                         key={member.name}
                         src={member.image}
                         alt={member.name}
-                        className="h-9 w-9 rounded-full border border-white object-cover shadow-[0_6px_14px_rgba(17,17,17,0.08)]"
+                        className="h-8 w-8 rounded-full border border-white object-cover shadow-[0_6px_14px_rgba(17,17,17,0.08)] sm:h-9 sm:w-9"
                         referrerPolicy="no-referrer"
                       />
                     ))}
                   </span>
                   <span>Let&apos;s build your</span>
                 </div>
-                <div className="mt-1 whitespace-nowrap">brand—together.</div>
+                <div className="mt-1 text-balance">brand together.</div>
               </div>
             </div>
           </div>
         </Reveal>
       </div>
 
-      <div className="-mt-8">
+      <Reveal delay={0.08} className="-mt-8">
         <ScrollHorizontalCards items={feedbackCards} />
-      </div>
+      </Reveal>
     </section>
   )
 }
@@ -1521,15 +1513,15 @@ function FeedbackSection() {
 function ContactSection() {
   return (
     <section id="contact" className="bg-[#f7f5f0] px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pb-20">
-      <div className="contact-panel mx-auto max-w-[1680px] overflow-hidden rounded-[1.8rem] px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-12 lg:py-14">
-        <div className="grid gap-8 lg:grid-cols-[0.92fr_0.88fr] lg:items-center lg:gap-12">
+      <div className="contact-panel mx-auto max-w-[1680px] overflow-hidden rounded-[1.35rem] px-4 py-8 text-white sm:rounded-[1.8rem] sm:px-8 sm:py-10 lg:px-12 lg:py-14">
+        <div className="grid gap-8 xl:grid-cols-[0.92fr_0.88fr] xl:items-center xl:gap-12">
           <Reveal className="lg:max-w-[38rem]">
             <p className="text-[0.78rem] uppercase tracking-[0.22em] text-[#d3b48c]">Get in touch</p>
             <h2 className="title-hover mt-4 max-w-[12ch] font-sans text-[clamp(2.55rem,4.2vw,4.3rem)] font-medium leading-[1.04] tracking-[-0.065em] text-white">
               Tell us about your project whether it&apos;s a website, SEO, or marketing.
             </h2>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <div>
                 <p className="flex items-center gap-2 text-[0.9rem] font-semibold uppercase tracking-[-0.01em] text-white">
                   <MessageCircle size={14} className="text-white/48" />
@@ -1555,7 +1547,7 @@ function ContactSection() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <form className="rounded-[1.6rem] bg-white p-5 text-[#121212] shadow-[0_24px_64px_rgba(0,0,0,0.22)] sm:p-7 lg:p-8">
+            <form className="rounded-[1.2rem] bg-white p-4 text-[#121212] shadow-[0_24px_64px_rgba(0,0,0,0.22)] sm:rounded-[1.6rem] sm:p-7 lg:p-8">
               <h3 className="text-[clamp(1.8rem,2vw,2.2rem)] font-medium tracking-[-0.05em] text-black">
                 Have a project in mind?
               </h3>
@@ -1615,7 +1607,7 @@ function ContactSection() {
                   type="submit"
                   className="inline-flex items-center gap-4 text-sm font-semibold uppercase tracking-[-0.01em] text-black"
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black text-white transition duration-300 hover:scale-105">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black text-white transition duration-300 hover:-translate-y-1">
                     <Plus size={18} strokeWidth={2.4} />
                   </span>
                   LET&apos;S TALK
@@ -1631,29 +1623,29 @@ function ContactSection() {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#060606] text-white">
-      <div className="footer-radial absolute bottom-[-16%] right-[10%] h-[34rem] w-[34rem] opacity-35" />
-      <div className="mx-auto max-w-[1440px] px-6 pb-12 pt-2 sm:px-8 lg:px-10 lg:pb-14">
-        <div className="relative text-center">
-          <p className="footer-outro-title text-[clamp(5.6rem,12vw,9rem)] font-medium leading-[0.8] tracking-[-0.085em] text-white/56">
+    <footer className="relative overflow-hidden bg-[#0b0b0c] text-white">
+      <div className="footer-radial absolute bottom-[-16%] right-[10%] h-[24rem] w-[24rem] opacity-35 sm:h-[30rem] sm:w-[30rem] lg:h-[34rem] lg:w-[34rem]" />
+      <div className="mx-auto max-w-[1440px] px-4 pb-12 pt-8 sm:px-8 sm:pt-4 lg:px-10 lg:pb-14">
+        <div className="relative pb-20 text-center sm:pb-24 lg:pb-30">
+          <p className="footer-outro-title text-[clamp(4.1rem,17vw,9rem)] font-medium leading-[0.8] tracking-[-0.085em] text-white/56">
             Let&apos;s
           </p>
-          <p className="footer-outro-sub mt-[-0.1em] text-[clamp(5rem,11vw,8.4rem)] font-medium leading-[0.82] tracking-[-0.085em] text-white/14">
+          <p className="footer-outro-sub mt-[-0.08em] text-[clamp(3.7rem,15vw,8.4rem)] font-medium leading-[0.82] tracking-[-0.085em] text-white/14">
             talk now
           </p>
           <a
             href="#contact"
-            className="absolute left-1/2 top-[76%] inline-flex h-[250px] w-[250px] -translate-x-1/2 items-center justify-center text-white/76 transition duration-300 hover:scale-105"
+            className="absolute left-1/2 top-[72%] inline-flex h-[150px] w-[150px] -translate-x-1/2 items-center justify-center text-white/76 transition duration-300 hover:-translate-y-1 sm:h-[190px] sm:w-[190px] lg:top-[76%] lg:h-[230px] lg:w-[230px]"
           >
             <FooterRotatingBadge />
-            <span className="absolute text-[1.9rem] font-light tracking-normal text-white/88">→</span>
+            <span className="absolute text-[1.45rem] font-light tracking-normal text-white/88 sm:text-[1.7rem] lg:text-[1.9rem]">→</span>
           </a>
         </div>
 
-        <div className="relative mt-28 grid gap-10 lg:grid-cols-[0.92fr_0.44fr_0.64fr] lg:items-start">
+        <div className="relative mt-8 grid gap-10 xl:mt-16 xl:grid-cols-[0.92fr_0.44fr_0.64fr] xl:items-start">
           <div>
-            <div className="relative max-w-[30rem] pb-20">
-              <p className="footer-image-word pointer-events-none absolute -bottom-7 left-0 z-0 text-[clamp(7rem,15vw,12rem)] font-medium leading-none tracking-[-0.1em] text-transparent">
+            <div className="relative max-w-[30rem] pb-14 sm:pb-20">
+              <p className="footer-image-word pointer-events-none absolute -bottom-5 left-0 z-0 text-[clamp(5rem,18vw,12rem)] font-medium leading-none tracking-[-0.1em] text-transparent sm:-bottom-7">
                 Floka
               </p>
 
@@ -1665,8 +1657,8 @@ function Footer() {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,0.08)_100%)]" />
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <span className="inline-flex h-40 w-40 items-center justify-center rounded-[2rem] bg-white/92 sm:h-44 sm:w-44 lg:h-48 lg:w-48">
-                    <span className="text-[clamp(7rem,15vw,12rem)] font-medium leading-none tracking-[-0.12em] text-[#121212]">
+                  <span className="inline-flex h-28 w-28 items-center justify-center rounded-[1.5rem] bg-white/92 sm:h-40 sm:w-40 sm:rounded-[2rem] lg:h-48 lg:w-48">
+                    <span className="text-[clamp(4.6rem,12vw,12rem)] font-medium leading-none tracking-[-0.12em] text-[#121212]">
                       F
                     </span>
                   </span>
@@ -1675,35 +1667,35 @@ function Footer() {
             </div>
           </div>
 
-          <nav className="space-y-5 pt-20">
+          <nav className="space-y-4 pt-0 sm:space-y-5 xl:pt-12 2xl:pt-20">
             {['About Us', 'Journal', 'Faq', 'Get In Touch', 'Careers'].map((item) => (
               <a
                 key={item}
                 href={item === 'Get In Touch' ? '#contact' : '#'}
-                className="block text-[clamp(1.95rem,2.8vw,2.8rem)] leading-none tracking-[-0.06em] text-white transition duration-300 hover:translate-x-1 hover:text-white/72"
+                className="block text-[clamp(1.55rem,7vw,2.8rem)] leading-none tracking-[-0.06em] text-white transition duration-300 hover:-translate-y-1 hover:text-white/72"
               >
                 {item}
               </a>
             ))}
           </nav>
 
-          <div className="relative z-10 pt-15">
-            <p className="max-w-[25rem] text-[1.16rem] leading-[1.75] text-white/46">
+          <div className="relative z-10 pt-0 lg:pt-15">
+            <p className="max-w-[25rem] text-[1rem] leading-[1.8] text-white/46 sm:text-[1.08rem] sm:leading-[1.75]">
               At Floka, we believe furniture should be more than just functional it should tell your story. With a focus on timeless design, sustainable materials, and expert craftsmanship, we create pieces that feel personal.
             </p>
 
-            <div className="mt-12 space-y-2 text-[1.15rem] font-medium leading-[1.7] text-white">
+            <div className="mt-8 space-y-2 text-[1rem] font-medium leading-[1.7] text-white sm:mt-12 sm:text-[1.1rem]">
               <p>info@floka-design.com</p>
               <p>+123 (456 789 00)</p>
               <p>12/A, Boston Tower, NYC</p>
             </div>
 
-            <div className="mt-10 flex gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 sm:mt-10">
               {['f', 'x', 'in', 'Be'].map((item) => (
                 <a
                   key={item}
                   href="#"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/14 text-[1rem] font-semibold text-white/84 transition duration-300 hover:-translate-y-1 hover:border-white/28 hover:text-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/14 text-[0.95rem] font-semibold text-white/84 transition duration-300 hover:-translate-y-1 hover:border-white/28 hover:text-white sm:h-12 sm:w-12 sm:text-[1rem]"
                 >
                   {item}
                 </a>
@@ -1783,7 +1775,7 @@ function EnvatoFloatingButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Buy on Envato"
-      className="fixed bottom-5 left-5 z-[95] inline-flex items-center gap-1.5 rounded-full bg-[#232323] px-4 py-[0.72rem] text-[0.9rem] font-bold leading-none text-white shadow-[0_10px_24px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-0.5"
+      className="fixed bottom-4 left-4 z-[95] hidden items-center gap-1.5 rounded-full bg-[#232323] px-4 py-[0.72rem] text-[0.9rem] font-bold leading-none text-white shadow-[0_10px_24px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-0.5 sm:inline-flex"
     >
       <span className="tracking-[-0.02em]">Buy on</span>
       <span className="inline-flex items-center gap-1 text-[#8bc34a]">
@@ -1806,7 +1798,7 @@ function ScrollTopButton() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll to top"
-      className="fixed bottom-5 right-5 z-[95] inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#07124d] text-white shadow-[0_10px_24px_rgba(0,0,0,0.24)] ring-2 ring-white transition-transform duration-300 hover:-translate-y-0.5"
+      className="fixed bottom-4 right-4 z-[95] inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#07124d] text-white shadow-[0_10px_24px_rgba(0,0,0,0.24)] ring-2 ring-white transition-transform duration-300 hover:-translate-y-0.5 sm:bottom-5 sm:right-5 sm:h-12 sm:w-12"
     >
       <ArrowUp size={20} strokeWidth={2.4} />
     </button>
@@ -1817,6 +1809,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [videoOpen, setVideoOpen] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     let allowReveal = false
@@ -1866,11 +1859,26 @@ function App() {
   return (
     <SmoothScroll>
       <LoadingScreen loading={loading} />
-      <CustomCursor />
-      <EnvatoFloatingButton />
-      <ScrollTopButton />
-      <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
-      <div className="min-h-screen bg-ink text-white">
+      <MotionDiv
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 72 }}
+        animate={
+          loading
+            ? prefersReducedMotion
+              ? { opacity: 1 }
+              : { opacity: 0, y: 72 }
+            : { opacity: 1, y: 0 }
+        }
+        transition={{
+          duration: prefersReducedMotion ? 0.01 : 0.9,
+          delay: loading ? 0 : prefersReducedMotion ? 0 : 0.08,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="min-h-screen bg-ink text-white"
+      >
+        <CustomCursor />
+        <EnvatoFloatingButton />
+        <ScrollTopButton />
+        <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
         <Navbar
           links={navLinks}
           actionSlot={
@@ -1885,10 +1893,10 @@ function App() {
         <AnimatePresence>
           {menuOpen ? (
             <MotionDiv
-              initial={{ opacity: 0, y: -18 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -18 }}
-              className="fixed inset-x-4 top-24 z-40 rounded-[2rem] border border-black/8 bg-[rgba(249,245,241,0.96)] p-5 text-[#121212] shadow-2xl backdrop-blur-xl xl:hidden"
+              exit={{ opacity: 0, y: 18 }}
+              className="fixed inset-x-3 top-20 z-40 rounded-[1.5rem] border border-black/8 bg-[rgba(249,245,241,0.96)] p-4 text-[#121212] shadow-2xl backdrop-blur-xl sm:inset-x-4 sm:top-24 sm:rounded-[2rem] sm:p-5 xl:hidden"
             >
               <div className="flex flex-col gap-2">
                 {navLinks.map((item) => (
@@ -1909,24 +1917,50 @@ function App() {
           <section id="hero" className="relative overflow-hidden bg-[#f7f5f0]">
             <HeroContent />
           </section>
-          <HeroApproachSection />
+          <Reveal className="overflow-hidden">
+            <HeroApproachSection />
+          </Reveal>
           <div className="bg-ink text-white">
-            <PortfolioSection />
-            <ExpertiseSection />
-            <ReviewsStrip />
-            <ResultsSection />
-            <BrandShowcaseSection />
-            <FeedbackSection />
-            <ContactSection />
-            <ApproachSection />
-            <FunFactsSection />
-            <FAQSection />
-            <BlogUpdatesSection />
+            <Reveal className="overflow-hidden">
+              <PortfolioSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <ExpertiseSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <ReviewsStrip />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <ResultsSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <BrandShowcaseSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <FeedbackSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <ContactSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <ApproachSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <FunFactsSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <FAQSection />
+            </Reveal>
+            <Reveal className="overflow-hidden">
+              <BlogUpdatesSection />
+            </Reveal>
           </div>
         </main>
 
-        <Footer />
-      </div>
+        <Reveal className="overflow-hidden">
+          <Footer />
+        </Reveal>
+      </MotionDiv>
     </SmoothScroll>
   )
 }

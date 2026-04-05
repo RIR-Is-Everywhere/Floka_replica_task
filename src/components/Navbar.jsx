@@ -49,7 +49,7 @@ function Navbar({ links, actionSlot }) {
   }, [links])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/6 bg-[rgba(250,248,243,0.96)] px-5 py-4 backdrop-blur-sm sm:px-8 lg:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/6 bg-[rgba(250,248,243,0.96)] px-3 py-3.5 backdrop-blur-md sm:px-5 sm:py-4 lg:px-7 xl:px-10">
       <MotionDiv
         animate={{
           opacity: scrolled ? 0.96 : 1,
@@ -57,17 +57,17 @@ function Navbar({ links, actionSlot }) {
         transition={{ duration: 0.35 }}
         className="mx-auto flex max-w-[1920px] items-center justify-between text-[#121212]"
       >
-        <a href="#hero" className="flex items-center gap-3">
+        <a href="#hero" className="flex shrink-0 items-center gap-3">
           <img
             src={flokaLogo}
             alt="Floka"
-            className="h-8 w-auto object-contain"
+            className="h-7 w-auto object-contain sm:h-8"
             loading="eager"
             referrerPolicy="no-referrer"
           />
         </a>
 
-        <nav className="hidden items-center gap-[7.5rem] xl:flex">
+        <nav className="hidden items-center gap-7 2xl:gap-12 xl:flex">
           {links.map((link) => {
             if (link.label === 'Portfolio') {
               return (
@@ -86,14 +86,14 @@ function Navbar({ links, actionSlot }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute left-1/2 top-full z-50 mt-6 w-[25rem] -translate-x-1/2 overflow-hidden rounded-none bg-white p-0 text-[#121212] shadow-[0_18px_50px_rgba(17,17,17,0.12)]"
+                        className="absolute left-1/2 top-full z-50 mt-6 w-[min(23rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[1.5rem] border border-black/6 bg-white p-0 text-[#121212] shadow-[0_18px_50px_rgba(17,17,17,0.12)]"
                       >
                         <div className="py-6">
                           {portfolioMenu.map((item) => (
                             <a
                               key={item}
                               href="#portfolio"
-                              className="flex items-center justify-between px-10 py-5 text-[1.1rem] tracking-[-0.03em] text-black transition hover:bg-black/[0.03]"
+                              className="flex items-center justify-between px-6 py-4 text-[1rem] tracking-[-0.03em] text-black transition hover:bg-black/[0.03] sm:px-8 sm:py-5 sm:text-[1.1rem]"
                             >
                               <span>{item}</span>
                               {item === 'Portfolio Details' ? <ChevronRight size={20} strokeWidth={1.8} /> : null}
@@ -118,14 +118,14 @@ function Navbar({ links, actionSlot }) {
           })}
         </nav>
 
-        <div className="flex items-center gap-4">
-          <a href="#contact" className="hidden text-[1rem] text-black/84 lg:block">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <a href="#contact" className="hidden text-[0.95rem] text-black/78 2xl:block">
             info@floka.com
           </a>
-          <div className="hidden h-6 w-px bg-black/10 lg:block" />
+          <div className="hidden h-6 w-px bg-black/10 2xl:block" />
           <button
             type="button"
-            className="hidden h-10 w-10 items-center justify-center text-[#121212] transition hover:opacity-70 lg:inline-flex"
+            className="hidden h-10 w-10 items-center justify-center text-[#121212] transition hover:opacity-70 2xl:inline-flex"
             aria-label="Open utilities"
           >
             <Grid3X3 size={18} strokeWidth={1.7} />

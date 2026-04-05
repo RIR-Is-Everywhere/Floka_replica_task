@@ -2,8 +2,8 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #060606;
-  --color-ink-soft: #111111;
+  --color-ink: #101113;
+  --color-ink-soft: #17181b;
   --color-accent: #d9b38c;
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-display: 'Syne', sans-serif;
@@ -36,10 +36,15 @@ html {
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background:
-    radial-gradient(circle at top, rgba(217, 179, 140, 0.12), transparent 26%),
-    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.05), transparent 18%),
-    #060606;
+    radial-gradient(circle at top, rgba(217, 179, 140, 0.08), transparent 30%),
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.035), transparent 18%),
+    #101113;
+}
+
+#root {
+  overflow-x: clip;
 }
 
 ::selection {
@@ -67,8 +72,8 @@ body {
 }
 
 .hover-float:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 24px 48px rgba(17, 17, 17, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 32px rgba(17, 17, 17, 0.1);
 }
 
 .hover-float:hover::after {
@@ -95,8 +100,8 @@ body {
 }
 
 .hover-float-soft:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.09);
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(17, 17, 17, 0.08);
 }
 
 .ui-button {
@@ -125,17 +130,27 @@ body {
   transform: translateX(140%);
 }
 
+.ui-button:hover {
+  transform: translateY(-3px);
+}
+
 .title-hover {
   position: relative;
+  display: block;
   transition:
     transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
     letter-spacing 320ms cubic-bezier(0.22, 1, 0.36, 1),
     color 320ms ease;
+  text-wrap: balance;
 }
 
 .title-hover:hover {
-  transform: translateY(-3px);
-  letter-spacing: -0.09em;
+  transform: translateY(-2px);
+  letter-spacing: -0.08em;
+}
+
+.title-hover span {
+  text-wrap: pretty;
 }
 
 .nav-animated {
@@ -161,7 +176,14 @@ textarea {
 }
 
 .section-shell {
-  @apply mx-auto max-w-[1440px] px-6 py-24 sm:px-8 lg:px-10 lg:py-32;
+  @apply mx-auto max-w-[1440px] px-4 py-20 sm:px-8 lg:px-10 lg:py-32;
+}
+
+img,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
 }
 
 .hero-noise {
@@ -211,14 +233,14 @@ textarea {
 
 .contact-panel {
   background:
-    radial-gradient(circle at 38% 48%, rgba(255, 255, 255, 0.08), transparent 24%),
-    radial-gradient(circle at 78% 88%, rgba(255, 255, 255, 0.06), transparent 20%),
+    radial-gradient(circle at 38% 48%, rgba(255, 255, 255, 0.1), transparent 24%),
+    radial-gradient(circle at 78% 88%, rgba(255, 255, 255, 0.08), transparent 20%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01)),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
-    #080808;
+    #101113;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.03),
-    0 22px 70px rgba(0, 0, 0, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 44px rgba(0, 0, 0, 0.16);
 }
 
 .floating-input {
@@ -595,6 +617,89 @@ select.floating-input + span {
     height: 60% !important;
     top: 42% !important;
   }
+
+  .footer-rotating-text--compact {
+    inset: 14px;
+  }
+
+  .footer-badge-copy--compact {
+    font-size: 4px;
+    letter-spacing: 1.1px;
+  }
+
+  .footer-image-word {
+    opacity: 0.38;
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 88%;
+  }
+
+  .section-shell {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .faq-ruler-line {
+    height: 8px;
+  }
+
+  .footer-badge-copy {
+    letter-spacing: 2.2px;
+  }
+
+  .title-hover:hover,
+  .hover-float:hover,
+  .hover-float-soft:hover {
+    transform: none;
+    box-shadow: inherit;
+  }
+
+  .hover-float:hover::after,
+  .ui-button:hover::after {
+    transform: translateX(-140%);
+  }
+
+  .review-pill {
+    margin-right: 2.25rem;
+  }
+
+  .review-copy {
+    font-size: 0.8rem;
+  }
+
+  .footer-radial {
+    opacity: 0.22;
+  }
+
+  .title-hover {
+    letter-spacing: -0.05em;
+  }
+
+  .ui-button:hover,
+  .team-hover-card:hover {
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .team-hover-card:hover,
+  .hover-float:hover,
+  .hover-float-soft:hover {
+    transform: none;
+    box-shadow: inherit;
+  }
+
+  .team-hover-card:hover::before {
+    opacity: 0;
+  }
+
+  .hover-float:hover::after,
+  .ui-button:hover::after {
+    transform: translateX(-140%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -623,7 +728,6 @@ select.floating-input + span {
 
 .team-hover-card {
   position: relative;
-  transform-style: preserve-3d;
   transition:
     transform 180ms ease-out,
     box-shadow 220ms ease-out;
@@ -646,7 +750,8 @@ select.floating-input + span {
 }
 
 .team-hover-card:hover {
-  box-shadow: 0 22px 42px rgba(17, 17, 17, 0.1);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(17, 17, 17, 0.08);
 }
 
 .team-hover-card:hover::before {
